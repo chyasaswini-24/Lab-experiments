@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <string.h>
+void countCharacters(const char *str, int *lower, int *upper, int *digits, int *others)
+ {
+    *lower = *upper = *digits = *others = 0;
+    while (*str != '\0')
+     {
+        if (*str >= 'a' && *str <= 'z')
+         {
+            (*lower)++;
+        } else if (*str >= 'A' && *str <= 'Z')
+         {
+            (*upper)++;
+        } else if (*str >= '0' && *str <= '9')
+         {
+            (*digits)++;
+        } 
+        else 
+        {
+            (*others)++;
+        }
+        str++;
+    }
+}
+
+int main()
+ {
+    char str[200];
+    int lower, upper, digits, others;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\n")] = '\0';
+
+    countCharacters(str, &lower, &upper, &digits, &others);
+
+    printf("Lowercase letters: %d\n", lower);
+    printf("Uppercase letters: %d\n", upper);
+    printf("Digits: %d\n", digits);
+    printf("Other characters: %d\n", others);
+}
