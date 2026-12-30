@@ -1,0 +1,58 @@
+#include <stdio.h>
+void transposeMatrix(int rows, int cols, int mat[rows][cols], int trans[cols][rows]);
+void printMatrix(int rows, int cols, int mat[rows][cols]);
+
+int main() {
+    int rows, cols, i, j;
+
+    printf("Enter the number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    if (rows <= 0 || cols <= 0)
+     {
+        printf("Rows and columns must be greater than 0.\n");
+        return 0;
+    }
+
+    int matrix[rows][cols], transpose[cols][rows];
+
+    printf("Enter elements of the %dx%d matrix:\n", rows, cols);
+    for (i = 0; i < rows; ++i) 
+    {
+        for (j = 0; j < cols; ++j)
+         {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    transposeMatrix(rows, cols, matrix, transpose);
+
+    printf("\nOriginal Matrix (%dx%d):\n", rows, cols);
+    printMatrix(rows, cols, matrix);
+
+    printf("\nTranspose of the Matrix (%dx%d):\n", cols, rows);
+    printMatrix(cols, rows, transpose);
+
+    return 0;
+}
+
+void transposeMatrix(int rows, int cols, int mat[rows][cols], int trans[cols][rows]) 
+{
+    for (int i = 0; i < rows; ++i) 
+    {
+        for (int j = 0; j < cols; ++j) 
+        {
+            trans[j][i] = mat[i][j];
+        }
+    }
+}
+void printMatrix(int rows, int cols, int mat[rows][cols])
+ {
+    for (int i = 0; i < rows; ++i) 
+    {
+        for (int j = 0; j < cols; ++j)
+         {
+            printf("%d\t", mat[i][j]);
+        }
+        printf("\n");
+    }
+}
