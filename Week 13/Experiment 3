@@ -2,8 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-struct student 
-{
+struct student {
     char name[50];
     int hindi;
     int maths;
@@ -12,8 +11,7 @@ struct student
     int total;
 };
 
-int main(int argc, char *argv[])
- {
+int main(int argc, char *argv[]) {
     struct student s;
 
     if (argc >= 6) {
