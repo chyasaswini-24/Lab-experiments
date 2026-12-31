@@ -1,29 +1,24 @@
 #include <stdio.h>
 
-struct student
- {
-    int rollno;
-    char name[25];
-    float marks;
+struct Employee
+{
+    char Name[50];
+    char Department[20];
+    float Salary;
 };
 
-int main() 
+int main()
 {
-    struct student s1, s2;
+    struct Employee emp1 = {"Vishnu", "CSE", 90000.0};
+    struct Employee emp2;
 
-    printf("Enter Roll Number: ");
-    scanf("%d", &s1.rollno);
+    /* Copy all members of emp1 into emp2 */
+    emp2 = emp1;
 
-    printf("Enter Name: ");
-    scanf("%24s", s1.name);
-
-    printf("Enter Marks: ");
-    scanf("%f", &s1.marks);
-    s2 = s1;
-    printf("\n--- Copied Student Details (s2) ---\n");
-    printf("Roll Number: %d\n", s2.rollno);
-    printf("Name: %s\n", s2.name);
-    printf("Marks: %.2f\n", s2.marks);
+    printf("Copied Employee Details:\n");
+    printf("Name: %s\n", emp2.Name);
+    printf("Department: %s\n", emp2.Department);
+    printf("Salary: %.2f\n", emp2.Salary);
 
     return 0;
 }
